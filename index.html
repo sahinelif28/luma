@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMa: Alışkanlıklar ve Kitap</title>
+<link rel="icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e8,#131219);--card:light-dark(#fffcf7,#1d1c26);--ink:light-dark(#2a231d,#efeaf5);--mute:light-dark(#7c7064,#a19dae);--line:light-dark(#eadfce,#2c2a38);--acc:light-dark(#9c6c2f,#d9ac55);--deep:#1d1830}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.view{display:none}.view.on{display:block}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 22px "Playfair Display",serif}
+.brand{flex:none}.brand img{width:36px;height:36px;border-radius:10px;flex:none}
+nav.top{margin-inline-start:auto;display:flex;gap:4px;overflow-x:auto}
+nav.top a{text-decoration:none;color:var(--mute);font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+nav.top[hidden]{display:none}nav.top a.lng{border:1px solid var(--line);color:var(--ink)}
+nav.top a[aria-current=page]{color:var(--ink);background:var(--card)}
+</style>
+<header><div class="wrap">
+ <a class="brand" href="#"><img src="icon.png" alt="">LUMa</a>
+ <nav class="top tr" aria-label="Sayfalar"><a href="#">Uygulama</a><a href="#gizlilik">Gizlilik</a><a href="#sartlar">Şartlar</a><a href="#kvkk">KVKK</a><a href="#hesap-silme">Hesap silme</a><a href="#destek">Destek</a><a href="#en" class="lng" lang="en">EN</a></nav>
+ <nav class="top en" aria-label="Pages" hidden><a href="#en">App</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#delete-account">Delete account</a><a href="#support">Support</a><a href="#" class="lng" lang="tr">TR</a></nav>
+</div></header>
+
+<main>
+<section class="view on" id="v-home">
+<style>
+.hero{background:radial-gradient(70% 60% at 85% 10%,#fff8,transparent 60%),linear-gradient(170deg,#faf3e8,#ead9be);color:#2a231d}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:56px;padding-bottom:0}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:16px 0 14px}
+.hero p.lead{font-size:19px;max-width:520px;color:#5d4f42;margin:0 0 24px}
+.app{display:flex;align-items:center;gap:14px}.app img{width:72px;height:72px;border-radius:18px;box-shadow:0 12px 24px -12px #6b4f2a88}
+.app b{display:block;font:600 24px "Playfair Display",serif}.app span{color:#8a6a3c;font-weight:700;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;border-radius:16px;background:#2a231d;color:#fff;text-decoration:none;font-weight:700}
+.store small{display:block;font-weight:600;font-size:11px;opacity:.7;line-height:1}
+.store span{line-height:1.15}
+.phones{position:relative;height:560px;align-self:end}
+.phones img{position:absolute;bottom:-40px;width:250px;border-radius:34px;border:8px solid #1d1a17;box-shadow:0 30px 60px -24px #0009}
+.phones img:nth-child(1){left:6%;transform:rotate(-6deg);bottom:-70px}
+.phones img:nth-child(2){left:36%;z-index:1;width:270px}
+.phones img:nth-child(3){right:0;transform:rotate(6deg);bottom:-80px;border-color:#0d0c18}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phones{height:440px}.phones img{width:180px}.phones img:nth-child(2){width:200px;left:30%}}
+@media(max-width:480px){.phones img:nth-child(1),.phones img:nth-child(3){display:none}.phones img:nth-child(2){left:50%;transform:translateX(-50%);width:230px}}
+</style>
+<div class="hero"><div class="wrap">
+ <div>
+  <div class="app"><img src="icon.png" alt="LUMa ikonu"><div><b>LUMa</b><span>Alışkanlıklar ve Kitap Kulübü</span></div></div>
+  <h1>Her gün küçük bir adım.</h1>
+  <p class="lead">Alışkanlıklarını, suyunu, sporunu ve okuduğun kitapları tek bir zarif uygulamada takip et. Seri yap, XP kazan, kitap kulübünde arkadaşlarınla oku.</p>
+  <div class="cta">
+   <span class="store"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>Şimdi</small>App Store'da</span></span>
+   <span class="store"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3l14 9-14 9z"/></svg><span><small>Yakında</small>Google Play</span></span>
+  </div>
+ </div>
+ <div class="phones"><img src="ekran-kulup.jpg" alt="Kitap kulübü ekranı"><img src="ekran-bugun.jpg" alt="Bugün ekranı"><img src="ekran-gece.jpg" alt="Gece görünümü"></div>
+</div></div>
+
+<style>
+.feat{padding:72px 0 24px}
+.feat h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 8px}
+.feat>.wrap>p{color:var(--mute);margin:0 0 28px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.f svg{width:30px;height:30px;color:var(--acc)}
+.f b{display:block;font-size:18px;margin:8px 0 4px}.f span{color:var(--mute);font-size:15px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="feat"><div class="wrap">
+ <h2>Rutinin için ihtiyacın olan her şey</h2>
+ <p>LUMa gündüz krem ve altın, akşam mor ve antrasit tonlarına kendiliğinden geçer. Türkçe, İngilizce, Almanca, Fransızca, İspanyolca ve Arapça konuşur.</p>
+ <div class="grid" id="fgrid"></div>
+</div></section>
+
+<style>
+.plus{background:radial-gradient(70% 90% at 90% 0%,#9b7ce855,transparent 60%),linear-gradient(160deg,#16142a,#2e2654);color:#f3eefc;margin-top:48px}
+.plus .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+.plus h2{font-size:clamp(32px,4.5vw,48px);margin:0 0 10px}
+.plus p{color:#cfc7e6;margin:0 0 20px;max-width:560px}
+.plus ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.plus li{display:flex;gap:10px;align-items:flex-start}.plus li svg{flex:none;margin-top:4px}
+.price{font:600 56px "Playfair Display",serif;color:#f1d48e;line-height:1}.price small{font:600 18px Manrope,sans-serif;color:#cfc7e6}
+.plus img{width:100%;border-radius:30px;border:8px solid #0d0c18;box-shadow:0 30px 60px -24px #000}
+@media(max-width:820px){.plus .wrap{grid-template-columns:minmax(0,1fr)}.plus img{max-width:280px;justify-self:center}.plus ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="plus"><div class="wrap">
+ <div>
+  <h2>LUMa Plus</h2>
+  <p>Daha derin odak, daha fazla renk, bozulmayan seriler.</p>
+  <ul id="plist"></ul>
+  <p style="margin-top:24px"><span class="price">21,99 TL</span> <small>/ ay · istediğin zaman iptal</small></p>
+  <p style="font-size:14px;margin:0">Aylık, otomatik yenilenen abonelik. Ödeme App Store veya Google Play hesabından alınır; dönem bitmeden en az 24 saat önce iptal edilmezse yenilenir.</p>
+ </div>
+ <img src="ekran-odak.jpg" alt="Odak modu ekranı">
+</div></section>
+</section>
+
+<style>
+.doc{padding:48px 0 72px}
+.doc .wrap{max-width:780px}
+.doc h1{font-size:clamp(34px,5vw,48px);line-height:1.1;margin:0 0 8px}
+.doc .meta{color:var(--mute);margin:0 0 28px}
+.doc h2{font-size:26px;margin:36px 0 10px}
+.doc h3{font-size:20px;margin:24px 0 8px}
+.doc p,.doc li{max-width:70ch}
+.blank{background:light-dark(#f6e3c3,#3a3020);padding:1px 6px;border-radius:6px;font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;font-size:13px;color:var(--mute)}
+.draft{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--mute);margin-bottom:24px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="view doc" id="v-gizlilik"><div class="wrap">
+<h1>Gizlilik politikası</h1>
+<p class="meta">LUMa: Alışkanlıklar ve Kitap · Yürürlük tarihi: 22 Aralık 2026</p>
+<p>LUMa, alışkanlık, su, spor ve kitap kayıtlarını kişisel gelişimin için tutar; verilerini satmaz ve reklam için kullanmaz. Bu politika, Elif Balta tarafından sunulan LUMa: Alışkanlıklar ve Kitap uygulaması için geçerlidir.</p>
+<h2>Topladığımız veriler</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Veri</th><th>Örnek</th><th>Nerede tutulur</th><th>Neden</th></tr></thead><tbody>
+<tr><td>Hesap bilgileri</td><td>Ad veya takma ad, e-posta, Apple veya Google hesap kimliği</td><td>Sunucu</td><td>Giriş yapman ve ilerlemenin saklanması</td></tr>
+<tr><td>Uygulama içi kayıtlar</td><td>Alışkanlıklar, su miktarı, spor süreleri, yapılacaklar, odak seansları</td><td>Cihaz ve hesabın açıksa sunucu</td><td>Takip, istatistik, XP ve seviye</td></tr>
+<tr><td>Kitap bilgileri</td><td>Kitap adı, yazar, sayfa sayısı, puan, yüklediğin kapak görseli</td><td>Cihaz; kapak görselleri yalnızca cihazda</td><td>Okuma rafı ve hedefi</td></tr>
+<tr><td>Topluluk verileri</td><td>Takma ad, XP, seri, okuduğun kitap ve sayfa sayısı, kulüp mesajları</td><td>Sunucu</td><td>Sıralama ve kitap kulübü</td></tr>
+<tr><td>Profil ve paylaşımlar</td><td>Profil fotoğrafı, biyografi, 24 saatlik hikâyeler (yazı ve fotoğraf), kulüpte paylaştığın kitaplar, beğeniler</td><td>Sunucu; hikâyeler 24 saat sonra görünmez olur</td><td>Profilin, hikâyeler ve kitap kulübü</td></tr>
+<tr><td>Kilo takibi (Plus)</td><td>Kilo hedefi, tartım kayıtları</td><td>Yalnızca cihaz; sunucuya gönderilmez</td><td>Kilo hedefini ve aylık grafiği göstermek</td></tr>
+<tr><td>Ruh hâli günlüğü</td><td>Günlük ruh hâli, seçtiğin etiketler, kısa notlar</td><td>Yalnızca cihaz; sunucuya gönderilmez</td><td>Ruh hâli şeridi ve içgörüleri göstermek</td></tr>
+<tr><td>Şikâyetler</td><td>Şikâyet edilen mesaj, neden, tarih</td><td>Sunucu</td><td>Topluluğu güvenli tutmak</td></tr>
+<tr><td>Abonelik bilgisi</td><td>Plus durumu, yenileme tarihi, sipariş numarası</td><td>Sunucu ve abonelik sağlayıcısı</td><td>Plus özelliklerini açmak</td></tr>
+<tr><td>Cihaz ve ayarlar</td><td>Seçilen ülke, dil, saat dilimi, bildirim izni</td><td>Cihaz</td><td>Dil, saat ve gündüz/gece görünümü</td></tr>
+</tbody></table></div>
+<p>Ödeme kartı bilgilerini görmeyiz ve saklamayız; ödemeyi Apple veya Google alır. Cihazından seçtiğin müzik dosyaları uygulamada yalnızca çalınır, hiçbir yere yüklenmez. Konum, kişiler veya mikrofon verisi toplamayız. Kamera yalnızca profil fotoğrafı ya da hikâye için fotoğraf çekmek istediğinde açılır; galeriden yalnızca seçtiğin fotoğrafa erişiriz. Kilo bilgilerin ve ruh hâli kayıtların sağlıkla ilgili olduğu için yalnızca cihazında tutulur; bize, sunucuya veya üçüncü kişilere iletilmez ve hesabını sildiğinde cihazdan da silinir.</p>
+<h2>Verileri kimlerle paylaşıyoruz</h2>
+<ul><li><b>Apple ve Google:</b> giriş, ödeme ve bildirim hizmetleri.</li><li><b>Abonelik altyapısı (RevenueCat, Inc.):</b> Plus aboneliğinin doğrulanması.</li><li><b>Sunucu sağlayıcısı (Google Firebase, Google Ireland Ltd.):</b> hesap, sıralama ve kulüp verilerinin saklanması.</li></ul>
+<p>Kitap kulübündeki takma adın, profil fotoğrafın, biyografin, hikâyelerin, okuduğun kitaplar, sayfa sayın ve paylaşımların kulüpteki diğer üyelere görünür. Sıralamadaki takma adın, XP'n ve serin diğer kullanıcılara görünür. Yasal bir zorunluluk olmadıkça verilerini başka kimseyle paylaşmayız.</p>
+<h2>Saklama süresi ve hesap silme</h2>
+<p>Verilerini hesabın açık kaldığı sürece saklarız. <b>Profil ve ayarlar › Hesabımı sil</b> adımıyla hesabını ve sunucudaki tüm verilerini istediğin zaman silebilirsin; cihazdaki veriler de aynı anda silinir. Uygulamaya erişimin yoksa <a href="#hesap-silme">hesap silme sayfasındaki</a> adımlarla e-postayla da isteyebilirsin. Yasal olarak saklamamız gereken fatura kayıtları ilgili süre boyunca saklanır. Aktif bir aboneliğin varsa ücretlendirmenin durması için onu ayrıca App Store veya Google Play hesabından iptal etmelisin.</p>
+<h2>Hakların</h2>
+<p>Verilerine erişmeyi, düzeltilmesini, silinmesini ve işlenmesine itiraz etmeyi isteyebilirsin. Türkiye'deki kullanıcıların hakları <a href="#kvkk">KVKK aydınlatma metninde</a> ayrıca yazılıdır. Talepler için: <a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a>.</p>
+<h2>Çocuklar</h2>
+<p>LUMa 13 yaşından küçük çocuklara yönelik değildir ve bu yaştaki çocuklardan bilerek veri toplamaz. Böyle bir hesabın açıldığını fark edersek sileriz.</p>
+<h2>Güvenlik ve değişiklikler</h2>
+<p>Sunucudaki verileri şifreli bağlantıyla aktarır ve yetkisiz erişime karşı korumak için makul önlemler alırız. Bu politikada önemli bir değişiklik olursa uygulamada duyururuz ve yürürlük tarihini güncelleriz.</p>
+<h2>İletişim</h2>
+<p>Elif Balta · Merkez Mahallesi, Kemal Şahan Caddesi No:3 Daire:4, Espiye/Giresun · <a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a></p>
+</div></section>
+
+<section class="view doc" id="v-sartlar"><div class="wrap">
+<h1>Kullanım şartları</h1>
+<p class="meta">LUMa: Alışkanlıklar ve Kitap · Elif Balta · Yürürlük tarihi: 22 Aralık 2026</p>
+<p>LUMa'yı kullanarak bu şartları kabul etmiş olursun.</p>
+<h2>Hesap</h2>
+<ul><li>LUMa'yı kullanmak için en az 13 yaşında olmalısın; 18 yaşından küçüksen veli izni gerekir.</li><li>Hesabını Apple, Google, e-posta ile ya da misafir olarak açabilirsin. Hesabının güvenliğinden sen sorumlusun.</li><li>Hesabını istediğin zaman uygulamanın içinden silebilirsin.</li></ul>
+<h2>LUMa Plus aboneliği</h2>
+<ul><li>LUMa'nın temel özellikleri ücretsizdir. Ücretsiz sürümde en fazla 5 alışkanlık ve 7 görev eklenebilir.</li><li>LUMa Plus aylık bir aboneliktir. Türkiye'de fiyatı aylık 21,99 TL'dir; diğer ülkelerde mağazada gösterilen yerel fiyat geçerlidir.</li><li>Ödeme, satın almayı onayladığında App Store veya Google Play hesabından alınır.</li><li>Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse her ay aynı fiyattan <b>otomatik olarak yenilenir</b>.</li><li>Aboneliğini App Store veya Google Play hesap ayarlarından yönetebilir ve iptal edebilirsin. İptal edersen Plus, ödediğin dönemin sonuna kadar açık kalır.</li><li><b>Cayma hakkı:</b> LUMa Plus, satın alma onayıyla birlikte hemen kullanıma açılan dijital bir hizmettir. Mesafeli Sözleşmeler Yönetmeliği uyarınca, onayınla anında ifasına başlanan bu tür hizmetlerde cayma hakkı kullanılamaz. Satın almadan önce bu konuda bilgilendirilir ve onayın alınır.</li><li>İade talepleri Apple veya Google'ın iade kurallarına göre değerlendirilir; bu talepleri ilgili mağazaya iletmelisin.</li><li>Fiyat değişirse önceden bildiririz; mağazalar fiyat artışlarında ayrıca onayını isteyebilir.</li></ul>
+<h2>Topluluk kuralları</h2>
+<p>Sıralama ve kitap kulübü herkesin rahat hissedeceği bir yer olmalı. Şunlar yasaktır:</p>
+<ul><li>Hakaret, taciz, nefret söylemi veya tehdit</li><li>Cinsel, şiddet içeren veya yasa dışı içerik</li><li>Spam, reklam ve dolandırıcılık</li><li>Başkasının kişisel bilgilerini paylaşmak</li><li>Başka biri gibi davranmak</li></ul>
+<p>Uygunsuz bir mesajı <b>Mesaj seçenekleri › Mesajı şikâyet et</b> ile bildirebilir, bir kullanıcıyı <b>Kullanıcıyı engelle</b> ile engelleyebilirsin. Şikâyetleri 24 saat içinde inceler; kurallara aykırı içeriği kaldırır ve gerekirse hesabı askıya alır ya da kapatırız.</p>
+<h2>Senin içeriğin</h2>
+<p>Uygulamaya eklediğin metinler ve görseller sana aittir. Kulüpte paylaştığın içeriği uygulamada göstermemiz için bize sınırlı bir kullanım izni verirsin. Paylaştığın içeriğin başkalarının haklarını ihlal etmemesinden sen sorumlusun.</p>
+<h2>Sağlık uyarısı</h2>
+<p>LUMa'daki su, spor, kalori ve kilo bilgileri yalnızca genel takip içindir ve tıbbi tavsiye değildir. Kilo hedefini bir sağlık sorunun varsa bir uzmanla belirle. Kalori değerleri yaklaşık olarak hesaplanır. Sağlığınla ilgili kararlar için bir uzmana danış.</p>
+<h2>Sorumluluğun sınırı</h2>
+<p>LUMa'yı "olduğu gibi" sunarız ve kesintisiz ya da hatasız çalışacağını garanti etmeyiz. Yasaların izin verdiği ölçüde, uygulamanın kullanımından doğan dolaylı zararlardan sorumlu değiliz.</p>
+<h2>Değişiklikler ve fesih</h2>
+<p>Bu şartları güncelleyebiliriz; önemli değişiklikleri uygulamada duyururuz. Şartları ağır biçimde ihlal eden hesapları kapatabiliriz. Bu şartlara Türkiye Cumhuriyeti hukuku uygulanır; tüketici olarak yasal haklarını saklı tutar.</p>
+<h2>İletişim</h2>
+<p><a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a></p>
+</div></section>
+
+<section class="view doc" id="v-kvkk"><div class="wrap">
+<h1>KVKK aydınlatma metni</h1>
+<p class="meta">6698 sayılı Kişisel Verilerin Korunması Kanunu madde 10 uyarınca · Yürürlük tarihi: 22 Aralık 2026</p>
+<h2>Veri sorumlusu</h2>
+<p>Elif Balta · Merkez Mahallesi, Kemal Şahan Caddesi No:3 Daire:4, Espiye/Giresun · <a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a></p>
+<h2>İşlenen kişisel veriler, amaç ve hukuki sebep</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Kategori</th><th>Veriler</th><th>Amaç</th><th>Hukuki sebep (m. 5/2)</th></tr></thead><tbody>
+<tr><td>Kimlik</td><td>Ad veya takma ad</td><td>Hesap oluşturma, sıralama ve kulüpte görünme</td><td>Sözleşmenin kurulması ve ifası (c)</td></tr>
+<tr><td>İletişim</td><td>E-posta adresi</td><td>Giriş, hesap ve abonelik bildirimleri</td><td>Sözleşmenin kurulması ve ifası (c)</td></tr>
+<tr><td>Müşteri işlem</td><td>Abonelik durumu, sipariş numarası, yenileme tarihi</td><td>LUMa Plus hizmetinin sunulması</td><td>Sözleşmenin ifası (c), hukuki yükümlülük (ç)</td></tr>
+<tr><td>Kullanım verisi</td><td>Alışkanlıklar, görevler, kitap kayıtları, XP ve seri</td><td>Uygulamanın temel işlevleri</td><td>Sözleşmenin ifası (c)</td></tr>
+<tr><td>Topluluk içeriği</td><td>Kulüp mesajları, paylaşılan okuma ilerlemesi, şikâyetler</td><td>Kitap kulübünü sunma ve topluluğu güvenli tutma</td><td>Sözleşmenin ifası (c), meşru menfaat (f)</td></tr>
+<tr><td>Görsel ve profil</td><td>Profil fotoğrafı, biyografi, hikâyeler ve kulüp paylaşımları</td><td>Profilin ve paylaşımlarının kulüpte gösterilmesi</td><td>Sözleşmenin ifası (c), ilgili kişinin kendisi tarafından alenileştirilmesi (d)</td></tr>
+<tr><td>İşlem güvenliği</td><td>Hesap kimliği, giriş kayıtları</td><td>Hesap güvenliği ve kötüye kullanımı önleme</td><td>Meşru menfaat (f), hukuki yükümlülük (ç)</td></tr>
+</tbody></table></div>
+<p>Su ve spor kayıtları genel yaşam takibi içindir; LUMa hastalık, tanı veya tedavi bilgisi istemez. LUMa Plus'taki kilo takibi özelliğinde girdiğin kilo ve hedef bilgileri sağlıkla ilgili olabileceğinden <b>yalnızca cihazında</b> saklanır; veri sorumlusuna, sunucuya veya üçüncü kişilere aktarılmaz ve tarafımızca işlenmez. Ruh hâli günlüğündeki kayıtların ve notların da aynı şekilde yalnızca cihazında kalır. Kayıtlarına hastalık veya tedavi bilgisi yazmamanı öneririz.</p>
+<h2>Toplama yöntemi</h2>
+<p>Veriler, uygulamaya girdiğin bilgilerden, Apple veya Google ile giriş yaptığında bu hizmetlerin paylaştığı bilgilerden ve abonelik sağlayıcısından elektronik ortamda, otomatik ve kısmen otomatik yollarla toplanır.</p>
+<h2>Aktarım</h2>
+<p>Veriler; giriş, ödeme ve bildirim hizmetleri için Apple ve Google'a, abonelik doğrulaması için abonelik altyapı sağlayıcısına ve saklama için Google Firebase (Google Ireland Ltd.) hizmetine aktarılır. Bu sağlayıcıların sunucuları Avrupa Birliği (Belçika ve Almanya) konumunda bulunabilir. Yurt dışına aktarım, KVKK'nın 9. maddesinde öngörülen güvencelere uygun olarak yapılır. Yetkili kamu kurumlarına yalnızca yasal zorunluluk hâlinde aktarım yapılır.</p>
+<h2>KVKK 11. madde kapsamındaki hakların</h2>
+<ol><li>Kişisel verilerinin işlenip işlenmediğini öğrenmek</li><li>İşlenmişse buna ilişkin bilgi istemek</li><li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek</li><li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilmek</li><li>Eksik veya yanlış işlenmişse düzeltilmesini istemek</li><li>Kanundaki şartlar çerçevesinde silinmesini veya yok edilmesini istemek</li><li>Düzeltme, silme ve yok etme işlemlerinin aktarılan üçüncü kişilere bildirilmesini istemek</li><li>Otomatik sistemlerle analiz sonucu aleyhine bir sonuç çıkmasına itiraz etmek</li><li>Kanuna aykırı işleme nedeniyle zarara uğrarsan zararın giderilmesini talep etmek</li></ol>
+<h2>Başvuru</h2>
+<p>Taleplerini <a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a> adresine kayıtlı e-posta adresinden ya da Merkez Mahallesi, Kemal Şahan Caddesi No:3 Daire:4, Espiye/Giresun adresine yazılı olarak iletebilirsin. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır; işlem ayrıca bir maliyet gerektirirse Kişisel Verileri Koruma Kurulu'nun belirlediği tarife uygulanabilir. Hesabını ve verilerini silmek için uygulamadaki <b>Hesabımı sil</b> seçeneğini de kullanabilirsin.</p>
+</div></section>
+
+<section class="view doc" id="v-hesap-silme"><div class="wrap">
+<h1>Hesap ve veri silme</h1>
+<p class="meta">LUMa: Alışkanlıklar ve Kitap · Elif Balta</p>
+<p>LUMa hesabını ve verilerini istediğin zaman silebilirsin. İki yol var:</p>
+<h2>1. Uygulamanın içinden (en hızlısı)</h2>
+<ol><li>LUMa'yı aç ve ana sayfanın üstündeki profil fotoğrafına (adının yanındaki yuvarlak) dokun.</li><li><b>Profil ve ayarlar</b> ekranının en altına in.</li><li><b>Hesabımı sil</b>'e dokun ve onayla.</li></ol>
+<p>Hesabın ve sunucudaki verilerin hemen silinir; telefonundaki veriler de aynı anda silinir.</p>
+<h2>2. E-postayla</h2>
+<p>Uygulamayı silmişsen ya da açamıyorsan <a href="mailto:elif607117@gmail.com?subject=LUMa%20hesap%20silme">elif607117@gmail.com</a> adresine “LUMa hesap silme” konulu bir e-posta gönder. E-postayı hesabını açtığın adresten gönder ve LUMa'daki takma adını yaz. Hesabının sana ait olduğunu doğruladıktan sonra en geç 30 gün içinde siler ve sana haber veririz.</p>
+<h2>Silinen veriler</h2>
+<ul><li>Hesap bilgilerin (ad veya takma ad, e-posta, giriş kimliği)</li><li>Sıralamadaki XP, seviye ve seri bilgilerin</li><li>Kitap kulübü kaydın, profil fotoğrafın, biyografin, hikâyelerin, paylaşımların ve mesajların</li><li>Gönderdiğin şikâyet kayıtları</li><li>Telefonundaki alışkanlık, su, spor, kilo, kitap ve görev kayıtları (uygulamadan silersen)</li></ul>
+<h2>Saklanabilecek veriler</h2>
+<ul><li>Satın alma kayıtları Apple veya Google tarafından ve yasal fatura saklama süresi boyunca tutulur.</li><li>Abonelik altyapısındaki (RevenueCat) satın alma geçmişi, mağaza kurallarına göre anonim olarak kalabilir.</li></ul>
+<p><b>Önemli:</b> Hesabını silmek aboneliğini iptal etmez. LUMa Plus aboneliğin varsa ayrıca App Store veya Google Play hesabından iptal et.</p>
+</div></section>
+<section class="view doc" id="v-destek"><div class="wrap">
+<h1>Destek</h1>
+<p class="meta">Sorun mu yaşıyorsun ya da bir önerin mi var? Bize yaz, en geç 2 iş günü içinde dönelim.</p>
+<p><b>E-posta:</b> <a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a></p>
+<h2>Sık sorulanlar</h2>
+<h3>LUMa Plus aboneliğimi nasıl iptal ederim?</h3>
+<p>iPhone'da Ayarlar › adın › Abonelikler; Android'de Google Play › Profil › Ödemeler ve abonelikler › Abonelikler bölümünden iptal edebilirsin. Plus, ödediğin dönemin sonuna kadar açık kalır.</p>
+<h3>Telefonumu değiştirdim, Plus'ım kayboldu.</h3>
+<p>Uygulamada Plus ekranındaki <b>Satın alımları geri yükle</b> butonuna dokun. Aynı Apple veya Google hesabıyla giriş yapmış olman gerekir.</p>
+<h3>Hesabımı nasıl silerim?</h3>
+<p>Profil ve ayarlar › <b>Hesabımı sil</b>. Hesabın ve tüm verilerin kalıcı olarak silinir. Uygulamayı açamıyorsan <a href="#hesap-silme">hesap silme sayfasına</a> bak.</p>
+<h3>Kitap kulübünde rahatsız edici bir mesaj aldım.</h3>
+<p>Mesajın yanındaki <b>⋯</b> düğmesinden mesajı şikâyet edebilir ya da kişiyi engelleyebilirsin. Şikâyetleri 24 saat içinde inceleriz.</p>
+<h3>Hatırlatmalar gelmiyor.</h3>
+<p>Telefonunun ayarlarından LUMa'nın bildirim izninin açık olduğunu ve Yapılacaklar ekranındaki "Liste bitene kadar hatırlat" seçeneğinin açık olduğunu kontrol et.</p>
+</div></section>
+<section class="view" id="v-en">
+<div class="hero"><div class="wrap">
+ <div>
+  <div class="app"><img src="icon.png" alt="LUMa icon"><div><b>LUMa</b><span>Habits &amp; Book Club</span></div></div>
+  <h1>One small step every day.</h1>
+  <p class="lead">Track your habits, water, workouts and the books you read in one elegant app. Build streaks, earn XP and read with friends in the book club.</p>
+  <div class="cta">
+   <span class="store"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>Available on the</small>App Store</span></span>
+   <span class="store"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3l14 9-14 9z"/></svg><span><small>Coming soon</small>Google Play</span></span>
+  </div>
+ </div>
+ <div class="phones"><img src="ekran-kulup-en.jpg" alt="Book club screen"><img src="ekran-bugun-en.jpg" alt="Today screen"><img src="ekran-gece-en.jpg" alt="Night look"></div>
+</div></div>
+<section class="feat"><div class="wrap">
+ <h2>Everything your routine needs</h2>
+ <p>LUMa switches between cream and gold by day and violet and charcoal by night, on its own. It speaks Turkish, English, German, French, Spanish and Arabic.</p>
+ <div class="grid" id="fgrid-en"></div>
+</div></section>
+<section class="plus"><div class="wrap">
+ <div>
+  <h2>LUMa Plus</h2>
+  <p>Deeper focus, more colour, streaks that don't break.</p>
+  <ul id="plist-en"></ul>
+  <p style="margin-top:24px"><span class="price">21.99 TL</span> <small>/ month in Türkiye · cancel anytime</small></p>
+  <p style="font-size:14px;margin:0">Auto-renewing monthly subscription; local prices are shown in each store. Payment is charged to your App Store or Google Play account and renews unless cancelled at least 24 hours before the end of the period.</p>
+ </div>
+ <img src="ekran-odak-en.jpg" alt="Focus mode screen">
+</div></section>
+</section>
+
+<section class="view doc" id="v-privacy"><div class="wrap">
+<h1>Privacy policy</h1>
+<p class="meta">LUMa: Habits &amp; Books · Effective date: December 22, 2026</p>
+<p>LUMa keeps your habit, water, workout and book records for your personal growth; it does not sell your data or use it for advertising. This policy applies to the LUMa: Habits &amp; Books app provided by Elif Balta.</p>
+<h2>Data we collect</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Examples</th><th>Where it is kept</th><th>Why</th></tr></thead><tbody>
+<tr><td>Account details</td><td>Name or nickname, email, Apple or Google account ID</td><td>Server</td><td>Signing in and keeping your progress</td></tr>
+<tr><td>In-app records</td><td>Habits, water amounts, workout durations, to-dos, focus sessions</td><td>Device, and the server if your account is on</td><td>Tracking, stats, XP and levels</td></tr>
+<tr><td>Book details</td><td>Title, author, page count, rating, cover images you upload</td><td>Device; cover images stay on the device only</td><td>Your shelf and reading goal</td></tr>
+<tr><td>Community data</td><td>Nickname, XP, streak, the book you're reading and page count, club messages</td><td>Server</td><td>Leaderboard and book club</td></tr>
+<tr><td>Profile and posts</td><td>Profile photo, bio, 24-hour stories (text and photo), books you share in the club, likes</td><td>Server; stories disappear after 24 hours</td><td>Your profile, stories and the book club</td></tr>
+<tr><td>Weight tracking (Plus)</td><td>Weight goal, weigh-ins</td><td>Device only; never sent to the server</td><td>Showing your weight goal and monthly chart</td></tr>
+<tr><td>Mood journal</td><td>Daily mood, chosen tags, short notes</td><td>Device only; never sent to the server</td><td>Showing your mood strip and insights</td></tr>
+<tr><td>Reports</td><td>Reported message, reason, date</td><td>Server</td><td>Keeping the community safe</td></tr>
+<tr><td>Subscription</td><td>Plus status, renewal date, order number</td><td>Server and subscription provider</td><td>Unlocking Plus features</td></tr>
+<tr><td>Device and settings</td><td>Selected country, language, time zone, notification permission</td><td>Device</td><td>Language, time and day/night look</td></tr>
+</tbody></table></div>
+<p>We never see or store your payment card; Apple or Google takes the payment. Music files you pick on your phone are only played in the app and never uploaded. We don't collect location, contacts or microphone data. The camera only opens when you choose to take a photo for your profile or a story; from your gallery we only access the photo you pick. Because weight is health-related, it stays on your device only; it is never sent to us, the server or third parties, and it is deleted from the device when you delete your account.</p>
+<h2>Who we share data with</h2>
+<ul><li><b>Apple and Google:</b> sign-in, payment and notification services.</li><li><b>Subscription infrastructure (RevenueCat, Inc.):</b> verifying your Plus subscription.</li><li><b>Server provider (Google Firebase, Google Ireland Ltd.):</b> storing account, leaderboard and club data.</li></ul>
+<p>Your nickname, profile photo, bio, stories, the books you read, your page count and your posts are visible to other book club members. Your nickname, XP and streak are visible on the leaderboard. We don't share your data with anyone else unless the law requires it.</p>
+<h2>Retention and account deletion</h2>
+<p>We keep your data while your account is open. You can delete your account and all server data anytime under <b>Profile &amp; settings › Delete my account</b>; data on the device is deleted at the same time. If you can't open the app, you can also ask by email using the steps on the <a href="#delete-account">account deletion page</a>. Invoice records we must keep by law are kept for the required period. If you have an active subscription, also cancel it in your App Store or Google Play account so you're not charged again.</p>
+<h2>Your rights</h2>
+<p>You can ask to access, correct or delete your data, or object to its processing. Requests: <a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a>.</p>
+<h2>Children</h2>
+<p>LUMa is not directed at children under 13 and does not knowingly collect their data. If we learn that such an account exists, we delete it.</p>
+<h2>Security and changes</h2>
+<p>We transfer server data over encrypted connections and take reasonable measures against unauthorised access. If this policy changes significantly, we'll announce it in the app and update the effective date.</p>
+<h2>Contact</h2>
+<p>Elif Balta · Merkez Mahallesi, Kemal Şahan Caddesi No:3 Daire:4, Espiye/Giresun, Türkiye · <a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a></p>
+</div></section>
+
+<section class="view doc" id="v-terms"><div class="wrap">
+<h1>Terms of use</h1>
+<p class="meta">LUMa: Habits &amp; Books · Elif Balta · Effective date: December 22, 2026</p>
+<p>By using LUMa you agree to these terms.</p>
+<h2>Account</h2>
+<ul><li>You must be at least 13 to use LUMa; if you are under 18 you need a parent's permission.</li><li>You can sign in with Apple, Google, email or as a guest. You are responsible for keeping your account secure.</li><li>You can delete your account from inside the app at any time.</li></ul>
+<h2>LUMa Plus subscription</h2>
+<ul><li>LUMa's core features are free. The free version allows up to 5 habits and 7 tasks.</li><li>LUMa Plus is a monthly subscription. In Türkiye it costs 21.99 TL per month; elsewhere the local price shown in the store applies.</li><li>Payment is charged to your App Store or Google Play account when you confirm the purchase.</li><li>The subscription <b>renews automatically</b> each month at the same price unless cancelled at least 24 hours before the end of the current period.</li><li>You can manage and cancel it in your App Store or Google Play account settings. If you cancel, Plus stays active until the end of the paid period.</li><li><b>Right of withdrawal:</b> LUMa Plus is a digital service that starts as soon as you confirm the purchase. Under Turkish distance-contract rules, the right of withdrawal does not apply to services whose performance begins immediately with your consent. You are informed of this and asked to agree before buying.</li><li>Refunds follow Apple's or Google's refund rules; send refund requests to the relevant store.</li><li>If the price changes we'll tell you in advance; stores may also ask for your consent to a price increase.</li></ul>
+<h2>Community rules</h2>
+<p>The leaderboard and book club should be places where everyone feels welcome. The following are not allowed:</p>
+<ul><li>Insults, harassment, hate speech or threats</li><li>Sexual, violent or illegal content</li><li>Spam, advertising and scams</li><li>Sharing other people's personal information</li><li>Pretending to be someone else</li></ul>
+<p>You can report a message with <b>Message options › Report message</b> and block someone with <b>Block user</b>. We review reports within 24 hours, remove content that breaks these rules and may suspend or close accounts.</p>
+<h2>Your content</h2>
+<p>Text and images you add are yours. You give us a limited licence to show what you share in the club inside the app. You are responsible for making sure your content doesn't infringe anyone's rights.</p>
+<h2>Health notice</h2>
+<p>Water, workout, calorie and weight information in LUMa is for general tracking only and is not medical advice. If you have a health condition, set your weight goal with a professional. Calories are estimates. Talk to a professional about decisions concerning your health.</p>
+<h2>Limitation of liability</h2>
+<p>LUMa is provided "as is" and we don't guarantee it will run without interruption or errors. To the extent the law allows, we are not liable for indirect damages arising from using the app.</p>
+<h2>Changes and termination</h2>
+<p>We may update these terms and will announce significant changes in the app. We may close accounts that seriously breach these terms. These terms are governed by the laws of the Republic of Türkiye; your statutory consumer rights are not affected.</p>
+<h2>Contact</h2>
+<p><a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a></p>
+</div></section>
+
+<section class="view doc" id="v-delete-account"><div class="wrap">
+<h1>Delete your account and data</h1>
+<p class="meta">LUMa: Habits &amp; Books · Elif Balta</p>
+<p>You can delete your LUMa account and data at any time, in two ways:</p>
+<h2>1. In the app (fastest)</h2>
+<ol><li>Open LUMa and tap your profile photo at the top of the home screen (the circle next to your name).</li><li>Scroll to the bottom of <b>Profile &amp; settings</b>.</li><li>Tap <b>Delete my account</b> and confirm.</li></ol>
+<p>Your account and server data are deleted right away, and the data on your phone is deleted at the same time.</p>
+<h2>2. By email</h2>
+<p>If you've removed the app or can't open it, email <a href="mailto:elif607117@gmail.com?subject=LUMa%20account%20deletion">elif607117@gmail.com</a> with the subject “LUMa account deletion”. Send it from the address you signed up with and include your LUMa nickname. Once we confirm the account is yours, we delete it within 30 days and let you know.</p>
+<h2>What is deleted</h2>
+<ul><li>Your account details (name or nickname, email, sign-in ID)</li><li>Your XP, level and streak on the leaderboard</li><li>Your book club entry, profile photo, bio, stories, posts and messages</li><li>Reports you sent</li><li>Habit, water, workout, weight, book and to-do records on your phone (when deleted from the app)</li></ul>
+<h2>What may be kept</h2>
+<ul><li>Purchase records are kept by Apple or Google and for the legally required invoice retention period.</li><li>Purchase history in our subscription provider (RevenueCat) may remain in anonymous form under store rules.</li></ul>
+<p><b>Important:</b> deleting your account does not cancel your subscription. If you have LUMa Plus, also cancel it in your App Store or Google Play account.</p>
+</div></section>
+<section class="view doc" id="v-support"><div class="wrap">
+<h1>Support</h1>
+<p class="meta">Having trouble or have an idea? Write to us and we'll reply within 2 business days.</p>
+<p><b>Email:</b> <a href="mailto:elif607117@gmail.com">elif607117@gmail.com</a></p>
+<h2>Frequently asked questions</h2>
+<h3>How do I cancel LUMa Plus?</h3>
+<p>On iPhone: Settings › your name › Subscriptions. On Android: Google Play › Profile › Payments &amp; subscriptions › Subscriptions. Plus stays active until the end of the paid period.</p>
+<h3>I changed phones and lost Plus.</h3>
+<p>Tap <b>Restore purchases</b> on the Plus screen. You need to be signed in with the same Apple or Google account.</p>
+<h3>How do I delete my account?</h3>
+<p>Profile &amp; settings › <b>Delete my account</b>. Your account and all your data are permanently deleted. If you can't open the app, see the <a href="#delete-account">account deletion page</a>.</p>
+<h3>I got an upsetting message in the book club.</h3>
+<p>Use the <b>⋯</b> button next to the message to report it or block the person. We review reports within 24 hours.</p>
+<h3>Reminders don't arrive.</h3>
+<p>Check that notifications are allowed for LUMa in your phone settings and that "Remind me until the list is done" is on in the To-do screen.</p>
+</div></section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-inline-start:auto}
+footer a{color:var(--mute)}
+</style>
+<footer><div class="wrap"><span id="copy">© 2026 Elif Balta · LUMa: Alışkanlıklar ve Kitap</span><nav aria-label="Alt bağlantılar" id="fnav"></nav></div></footer>
+
+<script>
+{
+const P='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const F=[['<path d="M5 12l4 4 10-10"/>','Alışkanlıklar ve seriler','Tek dokunuşla tamamla, XP kazan, seviye atla.'],['<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>','Günlük su','Günlük hedef, bardak bardak ekleme ve haftalık grafik.'],['<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>','Günlük aktivite','8 spor türü, günlük dakika hedefi, haftalık grafik ve yaklaşık kalori.'],['<path d="M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1zM12 6v14"/>','Okuduğum kitaplar','Kapak yükle, sayfa ilerlemeni ve yıllık hedefini izle.'],['<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 4-4.5s3 1.5 3 4.5"/>','Kitap kulübü','Arkadaşlarının ne okuduğunu gör, hikâye ve kitap paylaş.'],['<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>','Yapılacaklar','Liste bitene kadar nazikçe hatırlatır.'],['<path d="M7 4h10v5a5 5 0 01-10 0zM12 14v4M8 21h8"/>','Sıralama ve rozetler','Haftalık yarışta yerini gör.'],['<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>','Müzik','Spotify listeleri ya da telefonundaki şarkılar.'],['<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>','6 dil, her saat dilimi','Ülkeni seç; dil ve saat ona göre ayarlanır.']];
+document.getElementById('fgrid').innerHTML=F.map(([p,b,s])=>`<div class="f"><svg viewBox="0 0 24 24" ${P}>${p}</svg><b>${b}</b><span>${s}</span></div>`).join('');
+const L=['Kilo takibi: hedef, tartım, aylık grafik ve tablo','Ruh hâli içgörüleri: sana neyin iyi geldiğini gör','Yağmur, okyanus ve şömine sesli odak modu','Gül, okyanus, orman ve gece mavisi temaları','Ayda 2 kez seri koruma','30 günlük detaylı istatistikler','Sınırsız alışkanlık ve görev','Sıralamada altın taç'];
+document.getElementById('plist').innerHTML=L.map(x=>`<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f1d48e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>${x}</li>`).join('');
+const FE=[[F[0][0],'Habits and streaks','Complete with a tap, earn XP, level up.'],[F[1][0],'Daily water','Daily goal, glass-by-glass logging and a weekly chart.'],[F[2][0],'Daily activity','8 workout types, a daily minutes goal, weekly chart and estimated calories.'],[F[3][0],"Books I've read",'Add covers, follow pages and your yearly goal.'],[F[4][0],'Book club','See what friends read, share stories and books.'],[F[5][0],'To-do list','Gently reminds you until the list is done.'],[F[6][0],'Leaderboard and badges','See your place in the weekly race.'],[F[7][0],'Music','Spotify playlists or songs from your phone.'],[F[8][0],'6 languages, every time zone','Pick your country; language and time follow.']];
+document.getElementById('fgrid-en').innerHTML=FE.map(([p,b,s])=>`<div class="f"><svg viewBox="0 0 24 24" ${P}>${p}</svg><b>${b}</b><span>${s}</span></div>`).join('');
+const LE=['Weight tracking: goal, weigh-ins, monthly chart and table','Mood insights: see what makes you feel better','Focus mode with rain, ocean and fireplace sounds','Rose, ocean, forest and midnight themes','Streak protection twice a month','Detailed 30-day stats','Unlimited habits and tasks','A gold crown on the leaderboard'];
+document.getElementById('plist-en').innerHTML=LE.map(x=>`<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f1d48e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>${x}</li>`).join('');
+const V=['gizlilik','sartlar','kvkk','hesap-silme','destek','en','privacy','terms','delete-account','support'],EN=['en','privacy','terms','delete-account','support'];
+const TT={gizlilik:'Gizlilik politikası',sartlar:'Kullanım şartları',kvkk:'KVKK aydınlatma metni','hesap-silme':'Hesap silme',destek:'Destek','delete-account':'Delete account',privacy:'Privacy policy',terms:'Terms of use',support:'Support'};
+function route(){const h=location.hash.slice(1),v=V.includes(h)?h:'home',en=EN.includes(v);
+ document.documentElement.lang=en?'en':'tr';
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelector('nav.top.tr').hidden=en;document.querySelector('nav.top.en').hidden=!en;
+ document.querySelectorAll('nav.top a').forEach(a=>{const t=a.getAttribute('href').slice(1)||'home';if(t===v&&!a.classList.contains('lng'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelector('.brand').setAttribute('href',en?'#en':'#');
+ document.getElementById('copy').textContent='© 2026 Elif Balta · '+(en?'LUMa: Habits & Books':'LUMa: Alışkanlıklar ve Kitap');
+ document.getElementById('fnav').innerHTML=en?'<a href="#privacy">Privacy policy</a><a href="#terms">Terms of use</a><a href="#delete-account">Delete account</a><a href="#support">Support</a><a href="#">Türkçe</a>':'<a href="#gizlilik">Gizlilik politikası</a><a href="#sartlar">Kullanım şartları</a><a href="#kvkk">KVKK</a><a href="#hesap-silme">Hesap silme</a><a href="#destek">Destek</a><a href="#en">English</a>';
+ scrollTo(0,0);document.title=(TT[v]?TT[v]+' · ':'')+(en?'LUMa: Habits & Books':'LUMa: Alışkanlıklar ve Kitap')}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
